@@ -1,4 +1,8 @@
 test/
 .eslintcache
+.editorconfig
 .gitignore
 .travis.yml
+rollup.config.js
+changelog.md
+package-lock.json
