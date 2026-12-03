@@ -63,3 +63,14 @@ merged2 = merge(x, z, options2);
 merged3 = merge.all<{wat: number}>([x, y, z], options1);
 
 const merged4 = merge(x, y, options3);
+
+const stringArrayMerge: merge.Options = {
+	arrayMerge(target: string[], source: string[], options) {
+		return target.concat(source).map(value =>
+			options!.cloneUnlessOtherwiseSpecified(value, options)
+		);
+	},
+};
+
+const mergedStrings = merge(['a'], ['b'], stringArrayMerge);
+mergedStrings[0];
