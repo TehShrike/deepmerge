@@ -10,7 +10,7 @@ declare namespace deepmerge {
 	}
 	export interface ArrayMergeOptions {
 		isMergeableObject(value: object): boolean;
-		cloneUnlessOtherwiseSpecified(value: object, options?: Options): object;
+		cloneUnlessOtherwiseSpecified<T>(value: T, options?: Options): T;
 	}
 
 	export function all (objects: object[], options?: Options): object;
