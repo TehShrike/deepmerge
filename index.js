@@ -1,5 +1,14 @@
 var defaultIsMergeableObject = require('is-mergeable-object')
 
+// Map and Set entries are not enumerable own properties, so merging them
+// like plain objects would silently replace them with `{}`. Treat them
+// like Dates and RegExps: the source value wins as-is.
+function isMergeableObject(value) {
+	return defaultIsMergeableObject(value)
+		&& !(value instanceof Map)
+		&& !(value instanceof Set)
+}
+
 function emptyTarget(val) {
 	return Array.isArray(val) ? [] : {}
 }
@@ -75,7 +84,7 @@ function mergeObject(target, source, options) {
 function deepmerge(target, source, options) {
 	options = options || {}
 	options.arrayMerge = options.arrayMerge || defaultArrayMerge
-	options.isMergeableObject = options.isMergeableObject || defaultIsMergeableObject
+	options.isMergeableObject = options.isMergeableObject || isMergeableObject
 	// cloneUnlessOtherwiseSpecified is added to `options` so that custom arrayMerge()
 	// implementations can use it. The caller may not replace it.
 	options.cloneUnlessOtherwiseSpecified = cloneUnlessOtherwiseSpecified
