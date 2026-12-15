@@ -667,3 +667,21 @@ test('Falsey properties should be mergeable', function(t) {
 	t.ok(customMergeWasCalled, 'custom merge function was called')
 	t.end()
 })
+
+test('should treat Maps and Sets like primitives', function(t) {
+	var target = {
+		map: new Map([['a', 1]]),
+		set: new Set([1]),
+	}
+	var source = {
+		map: new Map([['b', 2]]),
+		set: new Set([2]),
+	}
+
+	var actual = merge(target, source)
+
+	t.equal(actual.map, source.map)
+	t.equal(actual.set, source.set)
+	t.deepEqual(merge({}, source), source)
+	t.end()
+})
